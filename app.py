@@ -230,9 +230,67 @@ elif choice == "📂 Policy Processor":
             st.error("❌ Couldn't read your file. Try again!")
             st.stop()
 
-        categories = ["Education", "Healthcare", "Environment", "Finance", "Technology",
-                      "Social Welfare", "Agriculture", "Employment", "Housing",
-                      "Transport", "Energy", "Women Empowerment"]
+        
+        categories = [
+            # Core Government Functions
+            "Defense and Security",
+            "Law and Order",
+            "Judiciary and Legal Affairs",
+            "Administrative Reforms",
+            "Foreign Policy and Relations",
+            
+            # Economic and Financial
+            "Taxation and Revenue",
+            "Banking and Finance",
+            "Trade and Commerce",
+            "Industrial Policy",
+            "Economic Development",
+            "Budget and Public Finance",
+            
+            # Social and Welfare
+            "Education and Skill Development",
+            "Healthcare and Medical Services", 
+            "Social Welfare and Protection",
+            "Women and Child Development",
+            "Elderly Care and Pensions",
+            "Disability Rights and Support",
+            
+            # Infrastructure and Development
+            "Transportation and Roads",
+            "Urban Development and Planning",
+            "Rural Development",
+            "Housing and Construction",
+            "Telecommunications and IT",
+            "Energy and Power",
+            
+            # Environment and Resources
+            "Environment and Climate Change",
+            "Water Resources and Management",
+            "Forest and Wildlife Conservation",
+            "Pollution Control",
+            "Natural Disaster Management",
+            
+            # Agriculture and Food
+            "Agriculture and Farming",
+            "Food Security and Distribution",
+            "Animal Husbandry and Dairy",
+            "Fisheries and Marine Resources",
+            
+            # Employment and Labor
+            "Employment Generation",
+            "Labor Rights and Welfare",
+            "Industrial Relations",
+            "Skill Development and Training",
+            
+            # Special Focus Areas
+            "Tribal Affairs and Development",
+            "Minority Affairs",
+            "Sports and Recreation",
+            "Arts and Culture",
+            "Science and Technology",
+            "Space and Research"
+        ]
+
         category = classifier(text[:1000], candidate_labels=categories, multi_label=False)["labels"][0]
         summary = summarize_text(summarizer, text, max_words=150)
         simplified = simplify_text(summary)
@@ -282,13 +340,13 @@ elif choice == "📁 My Policies":
                 if st.button(f"Delete {category}", key=f"del_{pid}"):
                     delete_policy(pid)
                     st.success(f"Deleted policy {category}")
-                    st.experimental_rerun()
+                    st.rerun()
     else:
         st.info("No saved policies yet!")
 
 # -------------------- CHATBOT -------------------- #
 elif choice == "🤖 Chatbot":
-    st.subheader("🤖 Your Friendly Policy Chatbot (Gemini Powered)")
+    st.subheader("🤖 Your Friendly Policy Chatbot ")
     st.markdown("Hi 👋! I’m **Mitra**, your AI-powered assistant. Ask me anything about **this app, its features, or government policies**!")
 
     if "chat_history" not in st.session_state:
